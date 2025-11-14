@@ -1,0 +1,175 @@
+<template>
+  <div
+    class="overflow-hidden rounded-2xl border border-gray-200 bg-white px-4 pb-3 pt-4 dark:border-gray-800 dark:bg-white/[0.03] sm:px-6"
+  >
+    <div class="flex flex-col gap-2 mb-4 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <h3 class="text-lg font-semibold text-gray-800 dark:text-white/90">
+          Recent School Updates
+        </h3>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button
+          class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-theme-sm font-medium text-gray-700 shadow-theme-xs hover:bg-gray-50 hover:text-gray-800 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-white/[0.03] dark:hover:text-gray-200"
+        >
+          <svg
+            class="stroke-current fill-white dark:fill-gray-800"
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <!-- Filter Icon -->
+            <path
+              d="M2.29004 5.90393H17.7067"
+              stroke=""
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M17.7075 14.0961H2.29085"
+              stroke=""
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M12.0826 3.33331C13.5024 3.33331 14.6534 4.48431 14.6534 5.90414C14.6534 7.32398 13.5024 8.47498 12.0826 8.47498C10.6627 8.47498 9.51172 7.32398 9.51172 5.90415C9.51172 4.48432 10.6627 3.33331 12.0826 3.33331Z"
+              fill=""
+              stroke=""
+              stroke-width="1.5"
+            />
+            <path
+              d="M7.91745 11.525C6.49762 11.525 5.34662 12.676 5.34662 14.0959C5.34661 15.5157 6.49762 16.6667 7.91745 16.6667C9.33728 16.6667 10.4883 15.5157 10.4883 14.0959C10.4883 12.676 9.33728 11.525 7.91745 11.525Z"
+              fill=""
+              stroke=""
+              stroke-width="1.5"
+            />
+          </svg>
+          Filter
+        </button>
+
+        <button
+          class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-theme-sm font-medium text-gray-700 shadow-theme-xs hover:bg-gray-50 hover:text-gray-800 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-white/[0.03] dark:hover:text-gray-200"
+        >
+          See all
+        </button>
+      </div>
+    </div>
+
+    <div class="max-w-full overflow-x-auto custom-scrollbar">
+      <table class="min-w-full">
+        <thead>
+          <tr class="border-t border-gray-100 dark:border-gray-800">
+            <th class="py-3 text-left">
+              <p class="font-medium text-gray-500 text-theme-xs dark:text-gray-400">School Name</p>
+            </th>
+            <th class="py-3 text-left">
+              <p class="font-medium text-gray-500 text-theme-xs dark:text-gray-400">Report Type</p>
+            </th>
+            <th class="py-3 text-left">
+              <p class="font-medium text-gray-500 text-theme-xs dark:text-gray-400">Submission Date</p>
+            </th>
+            <th class="py-3 text-left">
+              <p class="font-medium text-gray-500 text-theme-xs dark:text-gray-400">Approval Status</p>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Dynamic Row Rendering -->
+          <tr
+            v-for="(update, index) in schoolUpdates"
+            :key="index"
+            class="border-t border-gray-100 dark:border-gray-800"
+          >
+            <td class="py-3 whitespace-nowrap">
+              <div class="flex items-center gap-3">
+                <!-- Placeholder for School/Document Icon -->
+                <div class="h-[50px] w-[50px] overflow-hidden rounded-md flex items-center justify-center bg-gray-100 dark:bg-gray-800">
+                  <span class="text-xl text-brand-500">🏢</span>
+                </div>
+                <div>
+                  <p class="font-medium text-gray-800 text-theme-sm dark:text-white/90">
+                    {{ update.school }}
+                  </p>
+                  <span class="text-gray-500 text-theme-xs dark:text-gray-400"
+                    >Principal: {{ update.principal }}</span
+                  >
+                </div>
+              </div>
+            </td>
+            <td class="py-3 whitespace-nowrap">
+              <p class="text-gray-500 text-theme-sm dark:text-gray-400">{{ update.reportType }}</p>
+            </td>
+            <td class="py-3 whitespace-nowrap">
+              <p class="text-gray-500 text-theme-sm dark:text-gray-400">{{ update.submissionDate }}</p>
+            </td>
+            <td class="py-3 whitespace-nowrap">
+              <span
+                :class="{
+                  'rounded-full px-2 py-0.5 text-theme-xs font-medium': true,
+                  'bg-success-50 text-success-600 dark:bg-success-500/15 dark:text-success-500':
+                    update.status === 'Approved',
+                  'bg-warning-50 text-warning-600 dark:bg-warning-500/15 dark:text-orange-400':
+                    update.status === 'Pending Review',
+                  'bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-400':
+                    update.status === 'Needs Revision',
+                  'bg-error-50 text-error-600 dark:bg-error-500/15 dark:text-error-500':
+                    update.status === 'Late Submission',
+                }"
+              >
+                {{ update.status }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+
+// Static data reflecting recent academic activities
+const schoolUpdates = ref([
+  {
+    school: 'Govt. Secondary School Ado',
+    principal: 'Dr. Sola Adebayo',
+    reportType: 'Annual Budget Request',
+    submissionDate: 'Nov 10, 2025',
+    status: 'Pending Review',
+  },
+  {
+    school: 'Community High School Ijero',
+    principal: 'Mrs. Funke Oladeji',
+    reportType: 'Enrollment Data Q3',
+    submissionDate: 'Oct 25, 2025',
+    status: 'Approved',
+  },
+  {
+    school: 'Ekiti State High School',
+    principal: 'Mr. Bamidele Adekunle',
+    reportType: 'Facility Repair Request',
+    submissionDate: 'Oct 15, 2025',
+    status: 'Needs Revision',
+  },
+  {
+    school: 'Technical College Ikere',
+    principal: 'Engr. Michael Idowu',
+    reportType: 'Staffing Audit Report',
+    submissionDate: 'Sep 30, 2025',
+    status: 'Late Submission',
+  },
+  {
+    school: 'Model Primary School Phase II',
+    principal: 'Ms. Janet Obasanjo',
+    reportType: 'Exam Results Summary',
+    submissionDate: 'Nov 01, 2025',
+    status: 'Approved',
+  },
+])
+</script>
